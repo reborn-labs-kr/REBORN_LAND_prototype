@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REBORN LAND — 앱 컨셉 프로토타입</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08070a;
+  --ink:#0d0c10;
+  --panel:#141318;
+  --panel2:#1b1920;
+  --line:rgba(201,162,39,.16);
+  --line2:rgba(255,255,255,.06);
+  --gold:#cba35c;
+  --gold-bright:#e7c884;
+  --gold-deep:#8a6d1f;
+  --txt:#ece7dd;
+  --muted:#8c867a;
+  --muted2:#5f5a52;
+  --grad-gold:linear-gradient(135deg,#f6dd9c 0%,#cba35c 45%,#8a6d1f 100%);
+  --grad-gold-soft:linear-gradient(135deg,#cba35c,#9a7c33);
+  --green:#5fb27a;
+  --red:#d8675f;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:
+    radial-gradient(1200px 700px at 15% -5%,rgba(203,163,92,.10),transparent 55%),
+    radial-gradient(900px 600px at 95% 110%,rgba(203,163,92,.07),transparent 55%),
+    var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  padding:40px 20px 80px;
+}
+::-webkit-scrollbar{width:0;height:0}
+
+/* ===== PAGE HEADER (handoff doc framing) ===== */
+.doc-head{max-width:1180px;margin:0 auto 38px;text-align:center}
+.doc-kicker{font-size:11px;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.doc-title{font-size:30px;font-weight:900;letter-spacing:-.5px}
+.doc-title b{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.doc-sub{color:var(--muted);font-size:13.5px;margin-top:12px;line-height:1.7}
+.doc-note{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:11.5px;color:var(--muted2);
+  border:1px solid var(--line);border-radius:30px;padding:7px 16px}
+.doc-note b{color:var(--gold)}
+
+/* ===== LAYOUT: phone + spec panel ===== */
+.stage{max-width:1180px;margin:0 auto;display:flex;gap:48px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+
+/* ===== PHONE FRAME ===== */
+.phone{
+  position:relative;flex:0 0 auto;width:390px;height:820px;
+  background:#000;border-radius:48px;padding:13px;
+  box-shadow:0 0 0 2px #2a2620,0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(203,163,92,.08);
+}
+.notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:140px;height:30px;background:#000;border-radius:0 0 18px 18px;z-index:60}
+.screen{
+  position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;
+  background:var(--ink);display:flex;flex-direction:column;
+}
+
+/* status bar */
+.statusbar{height:46px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 6px;font-size:12px;color:var(--txt);flex:0 0 auto;z-index:5}
+.statusbar .r{display:flex;gap:6px;align-items:center;font-size:11px}
+
+/* topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 12px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:9px}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;color:#1a1407;font-weight:900;font-size:13px;box-shadow:0 4px 14px rgba(203,163,92,.35)}
+.brand .nm{font-size:13px;font-weight:700;letter-spacing:.22em}
+.brand .nm span{color:var(--gold)}
+.bell{position:relative;color:var(--muted);font-size:18px}
+.bell::after{content:'';position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+
+/* scroll body */
+.body{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:4px 18px 96px}
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== shared bits ===== */
+.sec-k{font-size:10px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;margin:22px 2px 11px;display:flex;align-items:center;gap:9px}
+.sec-k::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.card{background:linear-gradient(160deg,var(--panel),var(--ink));border:1px solid var(--line2);border-radius:18px;padding:16px}
+.gold-card{border:1px solid var(--line);background:linear-gradient(155deg,rgba(203,163,92,.10),rgba(20,19,24,.6))}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:13px;
+  padding:14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.18s}
+.btn-gold{background:var(--grad-gold);color:#1a1407;box-shadow:0 8px 22px rgba(203,163,92,.28)}
+.btn-gold:active{transform:scale(.98)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--gold)}
+.btn-dark{background:var(--panel2);color:var(--txt);border:1px solid var(--line2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:30px;letter-spacing:.04em}
+.pill-gold{background:rgba(203,163,92,.14);color:var(--gold-bright);border:1px solid var(--line)}
+.pill-green{background:rgba(95,178,122,.13);color:var(--green)}
+.pill-red{background:rgba(216,103,95,.13);color:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between}
+.muted{color:var(--muted)}
+.tiny{font-size:11px}
+
+/* ===== HOME ===== */
+.hello{margin:6px 2px 2px}
+.hello .hi{font-size:13px;color:var(--muted)}
+.hello .nm{font-size:21px;font-weight:900;letter-spacing:-.4px;margin-top:3px}
+.hello .nm b{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.grade-badge{display:flex;align-items:center;gap:12px;margin-top:14px;padding:15px 16px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(203,163,92,.16),rgba(20,19,24,.4));border:1px solid var(--line);position:relative;overflow:hidden}
+.grade-badge::before{content:'';position:absolute;inset:0;background:radial-gradient(120px 80px at 90% 10%,rgba(231,200,132,.18),transparent)}
+.grade-ring{width:46px;height:46px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--gold-bright),var(--gold-deep),var(--gold-bright));position:relative}
+.grade-ring i{position:absolute;inset:3px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--gold-bright);font-style:normal}
+.grade-info .g-en{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;letter-spacing:.06em;color:var(--gold-bright);line-height:1}
+.grade-info .g-ko{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.grade-cashtag{margin-left:auto;text-align:right}
+.grade-cashtag .l{font-size:9.5px;color:var(--muted);letter-spacing:.1em}
+.grade-cashtag .v{font-size:15px;font-weight:900;color:var(--gold-bright)}
+
+/* vehicle hero */
+.veh-hero{margin-top:16px;border-radius:20px;overflow:hidden;border:1px solid var(--line2);
+  background:linear-gradient(150deg,#1a1820,#0c0b0f);position:relative}
+.veh-top{padding:16px 16px 8px}
+.veh-top .lab{font-size:10px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+.veh-top .mdl{font-size:18px;font-weight:900;margin-top:6px}
+.veh-top .meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.veh-img{height:120px;background:
+   radial-gradient(160px 90px at 50% 30%,rgba(203,163,92,.10),transparent),
+   linear-gradient(180deg,transparent,rgba(0,0,0,.4));
+   display:flex;align-items:center;justify-content:center;position:relative}
+.veh-img .car{font-size:64px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.veh-img .plate{position:absolute;bottom:14px;background:#0c0b0f;border:1px solid var(--line);border-radius:5px;padding:3px 12px;font-size:9px;letter-spacing:.2em;color:var(--gold)}
+.veh-stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line2)}
+.veh-stats div{padding:12px 8px;text-align:center;border-right:1px solid var(--line2)}
+.veh-stats div:last-child{border-right:none}
+.veh-stats .vk{font-size:9.5px;color:var(--muted);letter-spacing:.06em}
+.veh-stats .vv{font-size:14px;font-weight:800;margin-top:4px}
+.veh-stats .vv b{color:var(--gold-bright)}
+
+/* monthly cashback gate */
+.cash-gate{margin-top:16px;border-radius:18px;padding:16px;background:linear-gradient(150deg,rgba(203,163,92,.13),rgba(20,19,24,.5));border:1px solid var(--line);position:relative;overflow:hidden}
+.cash-gate .glow{position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(rgba(231,200,132,.22),transparent 70%);right:-40px;top:-60px}
+.cash-gate .ttl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.cash-gate .amt{font-size:30px;font-weight:900;letter-spacing:-1px;margin:8px 0 2px;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cash-gate .desc{font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.lockbar{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:11.5px;color:var(--muted)}
+.lockbar.done{color:var(--green);border-color:rgba(95,178,122,.3)}
+
+/* quick actions */
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.qa button{background:linear-gradient(155deg,var(--panel),var(--ink));border:1px solid var(--line2);border-radius:16px;padding:16px 13px;text-align:left;cursor:pointer;transition:.18s;color:var(--txt);font-family:inherit}
+.qa button:active{transform:scale(.97)}
+.qa .ic{font-size:22px}
+.qa .t{font-weight:800;font-size:13.5px;margin-top:10px}
+.qa .s{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.qa .accident{border-color:rgba(216,103,95,.28);background:linear-gradient(155deg,rgba(216,103,95,.10),var(--ink))}
+
+/* manager card */
+.mgr{display:flex;align-items:center;gap:13px;margin-top:16px;padding:14px;border-radius:16px;background:linear-gradient(150deg,var(--panel),var(--ink));border:1px solid var(--line2)}
+.mgr .av{width:44px;height:44px;border-radius:50%;background:var(--grad-gold-soft);display:flex;align-items:center;justify-content:center;font-weight:900;color:#1a1407;flex:0 0 auto}
+.mgr .nm{font-weight:800;font-size:13.5px}
+.mgr .ro{font-size:10.5px;color:var(--gold)}
+.mgr .call{margin-left:auto;width:38px;height:38px;border-radius:50%;background:rgba(203,163,92,.14);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px}
+
+/* ===== VEHICLE tabs ===== */
+.subtab{display:flex;gap:8px;margin:6px 0 4px;background:var(--panel);border:1px solid var(--line2);border-radius:13px;padding:5px}
+.subtab button{flex:1;border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;font-size:13px;padding:10px;border-radius:9px;cursor:pointer;transition:.2s}
+.subtab button.on{background:var(--grad-gold);color:#1a1407}
+
+.list-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2)}
+.list-item:last-child{border-bottom:none}
+.li-ic{width:38px;height:38px;border-radius:11px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
+.li-t{font-weight:700;font-size:13.5px}
+.li-s{font-size:11px;color:var(--muted);margin-top:2px}
+
+.bar{height:7px;border-radius:5px;background:var(--panel2);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--grad-gold);border-radius:5px}
+
+/* referral */
+.ref-url{display:flex;gap:8px;align-items:center;background:#000;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:12px;font-size:11.5px;color:var(--gold-bright);word-break:break-all}
+.ref-stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;text-align:center}
+.ref-stat .b{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:14px 6px}
+.ref-stat .n{font-size:20px;font-weight:900;color:var(--gold-bright)}
+.ref-stat .l{font-size:10px;color:var(--muted);margin-top:3px}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:8px}
+.flow .stp{flex:1;text-align:center;position:relative;padding:0 2px}
+.flow .stp .d{width:26px;height:26px;border-radius:50%;margin:0 auto 7px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold);background:var(--ink)}
+.flow .stp .x{font-size:9.5px;color:var(--muted);line-height:1.35}
+.flow .stp:not(:last-child)::after{content:'';position:absolute;top:13px;left:62%;width:76%;height:1px;background:var(--line)}
+
+/* ===== MEMBERSHIP ===== */
+.tier{display:flex;align-items:center;gap:13px;padding:15px;border-radius:16px;border:1px solid var(--line2);background:linear-gradient(150deg,var(--panel),var(--ink));margin-bottom:11px;position:relative;overflow:hidden}
+.tier.me{border-color:var(--gold);background:linear-gradient(150deg,rgba(203,163,92,.13),var(--ink))}
+.tier .em{position:absolute;right:13px;top:11px;font-size:9px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.t-ring{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;flex:0 0 auto}
+.t1{background:var(--grad-gold);color:#1a1407}
+.t2{background:linear-gradient(135deg,#d6d6da,#8e8e95);color:#1a1a1c}
+.t3{background:linear-gradient(135deg,#c89a6a,#8a5e34);color:#1a1407}
+.t-en{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;letter-spacing:.04em}
+.t-ko{font-size:11px;color:var(--muted);margin-top:2px}
+.t-cash{margin-left:auto;text-align:right}
+.t-cash .l{font-size:9px;color:var(--muted);letter-spacing:.08em}
+.t-cash .v{font-size:15px;font-weight:900;color:var(--gold-bright)}
+
+table.mtbl{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}
+table.mtbl th,table.mtbl td{padding:11px 8px;text-align:center;border-bottom:1px solid var(--line2)}
+table.mtbl th{font-size:10px;color:var(--gold);letter-spacing:.08em;font-weight:700}
+table.mtbl td b{color:var(--gold-bright)}
+table.mtbl tr td:first-child{text-align:left;color:var(--muted)}
+
+/* ===== LIFESTYLE ===== */
+.life-card{padding:16px;border-radius:16px;border:1px solid var(--line2);background:linear-gradient(150deg,var(--panel),var(--ink));margin-bottom:12px}
+.life-card .top{display:flex;align-items:center;gap:12px}
+.life-card .ic{width:44px;height:44px;border-radius:13px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+.life-card .t{font-weight:800;font-size:15px}
+.life-card .s{font-size:11px;color:var(--muted);margin-top:2px}
+.life-card .body{font-size:12px;color:var(--muted);line-height:1.65;margin:12px 0 13px}
+.must{background:linear-gradient(150deg,rgba(216,103,95,.10),var(--ink));border-color:rgba(216,103,95,.28)}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 13px}
+.tagline span{font-size:10.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line2);border-radius:20px;padding:5px 10px}
+
+/* ===== SUPPORT ===== */
+.sup-big{padding:18px;border-radius:18px;margin-bottom:12px;border:1px solid var(--line2);background:linear-gradient(150deg,var(--panel),var(--ink));cursor:pointer;transition:.18s}
+.sup-big:active{transform:scale(.99)}
+.sup-big.acc{background:linear-gradient(150deg,rgba(216,103,95,.12),var(--ink));border-color:rgba(216,103,95,.3)}
+.sup-big .hd{display:flex;align-items:center;gap:13px}
+.sup-big .ic{font-size:26px}
+.sup-big .t{font-weight:900;font-size:16px}
+.sup-big .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.sup-big .arr{margin-left:auto;color:var(--gold);font-size:20px}
+.chatline{display:flex;gap:9px;margin-bottom:10px;align-items:flex-end}
+.chatline.me{flex-direction:row-reverse}
+.bub{max-width:74%;padding:10px 13px;border-radius:14px;font-size:12px;line-height:1.5}
+.bub.them{background:var(--panel2);border:1px solid var(--line2);border-bottom-left-radius:4px}
+.bub.me{background:var(--grad-gold-soft);color:#1a1407;border-bottom-right-radius:4px;font-weight:500}
+.ai-note{display:flex;gap:8px;font-size:10.5px;color:var(--gold);background:rgba(203,163,92,.08);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:6px;line-height:1.5}
+
+/* ===== bottom tabbar ===== */
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:78px;background:rgba(10,9,12,.92);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line2);display:flex;padding:8px 6px 22px;z-index:40}
+.tabbar button{flex:1;background:none;border:none;color:var(--muted2);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;transition:.2s}
+.tabbar button .ti{font-size:19px}
+.tabbar button.on{color:var(--gold-bright)}
+
+/* floating channel talk */
+.fab{position:absolute;right:16px;bottom:92px;width:52px;height:52px;border-radius:50%;background:var(--grad-gold);
+  display:flex;align-items:center;justify-content:center;font-size:22px;color:#1a1407;z-index:45;border:none;cursor:pointer;
+  box-shadow:0 10px 26px rgba(203,163,92,.4)}
+.fab:active{transform:scale(.94)}
+
+/* ===== modal sheet ===== */
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(3px);z-index:80;display:none;align-items:flex-end}
+.sheet-bg.show{display:flex;animation:fade .2s}
+.sheet{width:100%;background:linear-gradient(180deg,var(--panel),var(--ink));border-radius:26px 26px 0 0;border-top:1px solid var(--line);padding:10px 20px 30px;transform:translateY(0);animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet .grip{width:42px;height:4px;border-radius:4px;background:var(--muted2);margin:0 auto 16px}
+.sheet h3{font-size:17px;font-weight:900}
+.sheet p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+.field{margin-top:16px}
+.field label{font-size:11px;color:var(--gold);letter-spacing:.06em}
+.field input{width:100%;margin-top:8px;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--txt);font-family:inherit;font-size:16px;font-weight:700}
+.field input:focus{outline:none;border-color:var(--gold)}
+.opt{display:flex;gap:10px;margin-top:14px}
+.opt button{flex:1;padding:14px 10px;border-radius:13px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+.opt button.sel{border-color:var(--gold);background:rgba(203,163,92,.12);color:var(--gold-bright)}
+.success-ic{width:64px;height:64px;border-radius:50%;background:rgba(95,178,122,.15);border:1px solid rgba(95,178,122,.4);display:flex;align-items:center;justify-content:center;font-size:30px;margin:6px auto 14px}
+
+/* ===== SPEC PANEL ===== */
+.spec{flex:1 1 360px;max-width:430px;min-width:320px}
+.spec h2{font-size:13px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.spec .lead{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+.spec-item{border-left:2px solid var(--line);padding:0 0 22px 18px;position:relative}
+.spec-item::before{content:'';position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--grad-gold)}
+.spec-item h4{font-size:14.5px;font-weight:800;margin-bottom:7px}
+.spec-item h4 em{font-style:normal;font-size:10px;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:2px 8px;margin-left:8px;letter-spacing:.05em}
+.spec-item p{font-size:12.5px;color:var(--muted);line-height:1.65}
+.spec-item p b{color:var(--gold-bright);font-weight:600}
+.spec-foot{margin-top:6px;font-size:11.5px;color:var(--muted2);border:1px dashed var(--line);border-radius:14px;padding:16px;line-height:1.7}
+.spec-foot b{color:var(--gold)}
+
+@media(max-width:560px){
+  body{padding:24px 12px 60px}
+  .phone{width:100%;max-width:390px;height:780px}
+  .doc-title{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="doc-head">
+  <div class="doc-kicker">Reborn Labs · Customer Platform</div>
+  <div class="doc-title">REBORN LAND <b>앱 컨셉 설계 프로토타입</b></div>
+  <div class="doc-sub">출고 고객을 위한 1:1 전담 매니저형 CRM · AI 자동화 멤버십 플랫폼<br>아래 화면은 실제 동작하는 인터랙티브 목업입니다 — 하단 탭/버튼을 직접 눌러보세요.</div>
+  <div class="doc-note">개발 핸드오프용 · <b>애니원컴퍼니</b> 전달 자료 · 디자인/문구/금액은 시안으로 수정 가능</div>
+</div>
+
+<div class="stage">
+
+  <!-- ===================== PHONE ===================== -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="r">●●● &nbsp;◔ &nbsp;100%</span>
+      </div>
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo-mark">RL</div>
+          <div class="nm">REBORN <span>LAND</span></div>
+        </div>
+        <div class="bell">🔔</div>
+      </div>
+
+      <div class="body" id="appBody">
+
+        <!-- ========== HOME ========== -->
+        <div class="view active" id="v-home">
+          <div class="hello">
+            <div class="hi">안녕하세요, 오늘도 안전운행 하세요</div>
+            <div class="nm"><b>김성준</b> 회원님</div>
+          </div>
+
+          <div class="grade-badge">
+            <div class="grade-ring"><i>I</i></div>
+            <div class="grade-info">
+              <div class="g-en">FOUNDERS</div>
+              <div class="g-ko">리본랩스 1기 · 창립 멤버</div>
+            </div>
+            <div class="grade-cashtag">
+              <div class="l">월 캐시백</div>
+              <div class="v">50<span style="font-size:10px">만원</span></div>
+            </div>
+          </div>
+
+          <div class="veh-hero">
+            <div class="veh-top">
+              <div class="lab">My Vehicle · 어드민 자동 연동</div>
+              <div class="mdl">벤츠 S400d 4MATIC</div>
+              <div class="meta">21년 / 05식 · 블랙 / 베이지시트 · 36개월 반납형</div>
+            </div>
+            <div class="veh-img">
+              <div class="car">🚘</div>
+              <div class="plate">REBORN LABS</div>
+            </div>
+            <div class="veh-stats">
+              <div><div class="vk">월 납입</div><div class="vv"><b>138</b>만</div></div>
+              <div><div class="vk">반납까지</div><div class="vv">28<span style="font-size:10px">개월</span></div></div>
+              <div><div class="vk">누적주행</div><div class="vv">74,200<span style="font-size:9px">km</span></div></div>
+            </div>
+          </div>
+
+          <!-- monthly cashback gate -->
+          <div class="cash-gate">
+            <div class="glow"></div>
+            <div class="ttl">💰 6월 캐시백 쿠폰</div>
+            <div class="amt" id="homeCashAmt">대기중</div>
+            <div class="desc">매월 1일 일괄 지급됩니다. 쿠폰을 받으려면 이번 달 <b style="color:var(--gold-bright)">차량 누적주행거리</b>를 먼저 입력해 주세요.</div>
+            <div class="lockbar" id="lockBar">🔒 이번 달 주행거리 미입력 — 캐시백 지급 보류</div>
+            <button class="btn btn-gold" onclick="openSheet('mileage')">📍 주행거리 입력하고 캐시백 받기</button>
+          </div>
+
+          <!-- quick actions -->
+          <div class="sec-k">긴급 / 빠른 접수</div>
+          <div class="qa">
+            <button class="accident" onclick="openSheet('accident')">
+              <div class="ic">🚨</div>
+              <div class="t">사고 접수</div>
+              <div class="s">버튼 즉시 본사 알림 → 담당 매니저 연락 + 보험접수 지원</div>
+            </button>
+            <button onclick="openSheet('repair')">
+              <div class="ic">🔧</div>
+              <div class="t">정비 서비스</div>
+              <div class="s">제휴 공업소 / 본사 출장정비 방문 스케줄 예약</div>
+            </button>
+          </div>
+
+          <!-- manager -->
+          <div class="sec-k">나의 전담 매니저</div>
+          <div class="mgr">
+            <div class="av">황</div>
+            <div>
+              <div class="nm">황은욱 매니저</div>
+              <div class="ro">REBORN LABS · 차량/보험 전담</div>
+            </div>
+            <div class="call" onclick="openSheet('call')">📞</div>
+          </div>
+
+          <div style="height:6px"></div>
+        </div>
+
+        <!-- ========== VEHICLE ========== -->
+        <div class="view" id="v-vehicle">
+          <div class="sec-k">My Car</div>
+          <div class="subtab">
+            <button class="on" id="st-manage" onclick="vehTab('manage')">차량 관리</button>
+            <button id="st-refer" onclick="vehTab('refer')">차량 소개</button>
+          </div>
+
+          <!-- MANAGE -->
+          <div id="veh-manage">
+            <div class="card" style="margin-top:14px">
+              <div class="row"><div style="font-weight:800;font-size:14px">엔진오일 / 소모품 상태</div><span class="pill pill-gold">주행 기반 자동 산출</span></div>
+              <div style="margin-top:13px">
+                <div class="row tiny"><span class="muted">엔진오일 (다음 교체 80,000km)</span><span style="color:var(--gold-bright);font-weight:700">잔여 5,800km</span></div>
+                <div class="bar"><i style="width:72%"></i></div>
+              </div>
+              <div style="margin-top:13px">
+                <div class="row tiny"><span class="muted">타이어 점검 권장</span><span style="color:var(--gold-bright);font-weight:700">잔여 12,000km</span></div>
+                <div class="bar"><i style="width:46%"></i></div>
+              </div>
+              <p class="tiny muted" style="margin-top:12px;line-height:1.6">매월 입력하시는 주행거리로 소모품 교체 시점을 본사가 선제 관리합니다. 교체 시점이 가까워지면 매니저가 먼저 안내드립니다.</p>
+            </div>
+
+            <div class="sec-k">주행거리 입력 이력</div>
+            <div class="card">
+              <div class="list-item"><div class="li-ic">📈</div><div style="flex:1"><div class="li-t">6월 미입력</div><div class="li-s">입력 시 캐시백 50만원 지급</div></div><span class="pill pill-red">대기</span></div>
+              <div class="list-item"><div class="li-ic">✅</div><div style="flex:1"><div class="li-t">5월 · 71,425km</div><div class="li-s">2026.05.01 입력 · 캐시백 지급완료</div></div><span class="pill pill-green">완료</span></div>
+              <div class="list-item"><div class="li-ic">✅</div><div style="flex:1"><div class="li-t">4월 · 68,900km</div><div class="li-s">2026.04.01 입력 · 캐시백 지급완료</div></div><span class="pill pill-green">완료</span></div>
+            </div>
+
+            <div class="sec-k">정비 / 점검 기록</div>
+            <div class="card">
+              <div class="list-item"><div class="li-ic">🔧</div><div style="flex:1"><div class="li-t">엔진오일 교체</div><div class="li-s">2026.03.12 · 본사 출장정비</div></div></div>
+              <div class="list-item"><div class="li-ic">🛞</div><div style="flex:1"><div class="li-t">타이어 위치교환</div><div class="li-s">2026.01.20 · 제휴 공업소(성수)</div></div></div>
+            </div>
+
+            <div class="sec-k">차량 보험 현황</div>
+            <div class="card gold-card">
+              <div class="row"><div><div style="font-weight:800;font-size:14px">자동차보험</div><div class="tiny muted" style="margin-top:3px">갱신일 2026.11.05 · 리본랩스 가입</div></div><span class="pill pill-green">정상</span></div>
+              <div style="border-top:1px solid var(--line2);margin:13px 0"></div>
+              <p class="tiny muted" style="line-height:1.6">⚠️ 차량 보험은 <b style="color:var(--gold-bright)">리본랩스를 통한 가입이 필수</b>입니다. 갱신 1개월 전 매니저가 최적 견적으로 안내드립니다.</p>
+            </div>
+            <div style="height:6px"></div>
+          </div>
+
+          <!-- REFER -->
+          <div id="veh-refer" style="display:none">
+            <div class="cash-gate" style="margin-top:14px">
+              <div class="glow"></div>
+              <div class="ttl">🎁 지인 소개 캐시백</div>
+              <div class="amt">100<span style="font-size:16px"> 만원</span></div>
+              <div class="desc"><b style="color:var(--gold-bright)">FOUNDERS(1기)</b> 등급 소개 리워드입니다. 내 전용 링크로 지인이 차량을 출고하면 <b style="color:var(--gold-bright)">24시간 이내</b> 캐시백 쿠폰이 자동 지급됩니다.</div>
+              <button class="btn btn-gold" onclick="genUrl()">🔗 내 전용 소개 링크 생성</button>
+              <div class="ref-url" id="refUrlBox" style="display:none">
+                <span id="refUrl"></span>
+                <button class="btn btn-ghost" style="width:auto;padding:8px 12px;flex:0 0 auto" onclick="openSheet('share')">공유</button>
+              </div>
+            </div>
+
+            <div class="sec-k">소개 → 출고 → 정산 흐름</div>
+            <div class="card">
+              <div class="flow">
+                <div class="stp"><div class="d">1</div><div class="x">링크<br>송출</div></div>
+                <div class="stp"><div class="d">2</div><div class="x">지인<br>차량 선택</div></div>
+                <div class="stp"><div class="d">3</div><div class="x">자동출고<br>시스템</div></div>
+                <div class="stp"><div class="d">4</div><div class="x">24h 내<br>캐시백</div></div>
+              </div>
+              <p class="tiny muted" style="margin-top:14px;line-height:1.6;text-align:center">랜딩페이지 URL이 회원코드로 자동 송출되어, 출고 확정 시 정산이 자동 매칭됩니다.</p>
+            </div>
+
+            <div class="sec-k">나의 소개 현황</div>
+            <div class="ref-stat">
+              <div class="b"><div class="n">3</div><div class="l">송출</div></div>
+              <div class="b"><div class="n">1</div><div class="l">출고완료</div></div>
+              <div class="b"><div class="n">100<span style="font-size:10px">만</span></div><div class="l">누적캐시백</div></div>
+            </div>
+            <div class="card" style="margin-top:12px">
+              <div class="list-item"><div class="li-ic">👤</div><div style="flex:1"><div class="li-t">이○○ 님 · 718 박스터</div><div class="li-s">출고완료 · 캐시백 100만 지급</div></div><span class="pill pill-green">정산완료</span></div>
+              <div class="list-item"><div class="li-ic">👤</div><div style="flex:1"><div class="li-t">박○○ 님</div><div class="li-s">링크 접속 · 차량 상담중</div></div><span class="pill pill-gold">진행중</span></div>
+            </div>
+            <div style="height:6px"></div>
+          </div>
+        </div>
+
+        <!-- ========== MEMBERSHIP ========== -->
+        <div class="view" id="v-member">
+          <div class="sec-k">Membership</div>
+          <div style="text-align:center;padding:8px 0 4px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.3em;color:var(--gold)">REBORN MEMBERSHIP</div>
+            <div style="font-size:19px;font-weight:900;margin-top:6px">기수별 멤버십 등급</div>
+            <div class="tiny muted" style="margin-top:6px">먼저 함께한 멤버일수록 더 큰 혜택을 드립니다</div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="tier me">
+              <div class="em">MY GRADE</div>
+              <div class="t-ring t1">I</div>
+              <div><div class="t-en">FOUNDERS</div><div class="t-ko">1기 · 창립 멤버</div></div>
+              <div class="t-cash"><div class="l">월 캐시백</div><div class="v">50만</div></div>
+            </div>
+            <div class="tier">
+              <div class="t-ring t2">II</div>
+              <div><div class="t-en">SIGNATURE</div><div class="t-ko">2기 · 시그니처 멤버</div></div>
+              <div class="t-cash"><div class="l">월 캐시백</div><div class="v">40만</div></div>
+            </div>
+            <div class="tier">
+              <div class="t-ring t3">III</div>
+              <div><div class="t-en">PRESTIGE</div><div class="t-ko">3기 · 프레스티지 멤버</div></div>
+              <div class="t-cash"><div class="l">월 캐시백</div><div class="v">35만</div></div>
+            </div>
+          </div>
+
+          <div class="sec-k">등급별 혜택 비교</div>
+          <div class="card">
+            <table class="mtbl">
+              <tr><th>구분</th><th>FOUNDERS</th><th>SIGNATURE</th><th>PRESTIGE</th></tr>
+              <tr><td>기수</td><td>1기</td><td>2기</td><td>3기</td></tr>
+              <tr><td>월 캐시백</td><td><b>50만</b></td><td>40만</td><td>35만</td></tr>
+              <tr><td>소개 리워드</td><td><b>100만</b></td><td>70만</td><td>50만</td></tr>
+            </table>
+            <p class="tiny muted" style="margin-top:10px;line-height:1.6">소개 리워드는 지인 차량 출고 확정 시 캐시백 쿠폰으로 1회 지급됩니다.</p>
+          </div>
+
+          <div class="sec-k">캐시백 적립 현황</div>
+          <div class="gold-card card">
+            <div class="row"><span class="muted tiny">누적 적립 캐시백</span></div>
+            <div style="font-size:30px;font-weight:900;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 10px">3,500,000<span style="font-size:14px"> 원</span></div>
+            <div class="row tiny"><span class="muted">월 정기 캐시백</span><span>2,500,000원</span></div>
+            <div class="row tiny" style="margin-top:7px"><span class="muted">소개 리워드</span><span>1,000,000원</span></div>
+            <p class="tiny muted" style="margin-top:12px;line-height:1.6">캐시백 재원은 보험·라이프 제휴 가입 수익으로 운영됩니다. 멤버십 활동이 많을수록 혜택이 커지는 구조입니다.</p>
+          </div>
+          <div style="height:6px"></div>
+        </div>
+
+        <!-- ========== LIFESTYLE ========== -->
+        <div class="view" id="v-life">
+          <div class="sec-k">Reborn Life</div>
+          <div style="padding:4px 2px 2px">
+            <div style="font-size:18px;font-weight:900">멤버십 라이프 혜택</div>
+            <div class="tiny muted" style="margin-top:5px;line-height:1.6">리본랜드 멤버십으로 보험·통신·생활 서비스를 더 합리적으로. 문의 시 본사 전문 인력 또는 제휴사로 연결됩니다.</div>
+          </div>
+
+          <div class="sec-k">보험 — 캐시백의 재원</div>
+
+          <div class="life-card must">
+            <div class="top">
+              <div class="ic">🛡️</div>
+              <div><div class="t">자동차보험 <span style="font-size:10px;color:var(--red)">필수</span></div><div class="s">리본랩스 가입 필수 · 갱신 관리</div></div>
+            </div>
+            <div class="body">차량 보험은 리본랩스를 통한 가입이 원칙입니다. 갱신 시점마다 매니저가 최적 견적을 안내드립니다.</div>
+            <button class="btn btn-ghost" onclick="openSheet('consult')">갱신/견적 상담</button>
+          </div>
+
+          <div class="life-card">
+            <div class="top">
+              <div class="ic">🧑‍✈️</div>
+              <div><div class="t">운전자보험</div><div class="s">월 3~4만원대 · 36개월 내 가입 권장</div></div>
+            </div>
+            <div class="body">사고 시 형사·민사 비용을 보장하는 운전자 필수 보험. 가입 시 멤버십 캐시백 혜택과 연계됩니다.</div>
+            <button class="btn btn-gold" onclick="openSheet('consult')">가입 상담 신청</button>
+          </div>
+
+          <div class="life-card">
+            <div class="top">
+              <div class="ic">🏥</div>
+              <div><div class="t">실손의료보험</div><div class="s">월 5~15만원대 · 건강 보장 설계</div></div>
+            </div>
+            <div class="body">병원비 실비를 보장하는 핵심 보험. 연령·건강 상태에 맞춘 설계를 본사 제휴 설계사가 안내합니다.</div>
+            <button class="btn btn-gold" onclick="openSheet('consult')">가입 상담 신청</button>
+          </div>
+
+          <div class="sec-k">생활 인프라 — 멤버십가</div>
+
+          <div class="life-card">
+            <div class="top">
+              <div class="ic">📱</div>
+              <div><div class="t">통신</div><div class="s">휴대폰 · 인터넷 · TV</div></div>
+            </div>
+            <div class="tagline"><span>요금제 최적화</span><span>결합 할인</span><span>기기 변경</span></div>
+            <button class="btn btn-dark" onclick="openSheet('consult')">멤버십가 상담</button>
+          </div>
+
+          <div class="life-card">
+            <div class="top">
+              <div class="ic">🤝</div>
+              <div><div class="t">상조 서비스</div><div class="s">TY라이프 제휴 진행 가능</div></div>
+            </div>
+            <div class="tagline"><span>합리적 월납</span><span>전환 서비스</span></div>
+            <button class="btn btn-dark" onclick="openSheet('consult')">멤버십가 상담</button>
+          </div>
+
+          <div class="life-card">
+            <div class="top">
+              <div class="ic">🧊</div>
+              <div><div class="t">가전 렌탈</div><div class="s">정수기 · 안마의자 · 가전 일체</div></div>
+            </div>
+            <div class="tagline"><span>제휴 특가</span><span>무이자 설치</span></div>
+            <button class="btn btn-dark" onclick="openSheet('consult')">멤버십가 상담</button>
+          </div>
+          <div style="height:6px"></div>
+        </div>
+
+        <!-- ========== SUPPORT ========== -->
+        <div class="view" id="v-support">
+          <div class="sec-k">Support</div>
+          <div style="padding:4px 2px 8px">
+            <div style="font-size:18px;font-weight:900">1:1 전담 상담</div>
+            <div class="tiny muted" style="margin-top:5px;line-height:1.6">모든 상담 내용은 저장·AI 분석되어 더 빠르고 정확한 응대로 이어집니다.</div>
+          </div>
+
+          <div class="sup-big acc" onclick="openSheet('accident')">
+            <div class="hd">
+              <div class="ic">🚨</div>
+              <div><div class="t">사고 접수</div><div class="s">버튼 즉시 본사 실시간 알림 → 담당자 연락 + 보험접수 대행</div></div>
+              <div class="arr">›</div>
+            </div>
+          </div>
+
+          <div class="sup-big" onclick="openSheet('repair')">
+            <div class="hd">
+              <div class="ic">🔧</div>
+              <div><div class="t">정비 서비스</div><div class="s">제휴 공업소 연결 또는 본사 출장정비 방문 예약</div></div>
+              <div class="arr">›</div>
+            </div>
+          </div>
+
+          <div class="sup-big" onclick="goTab('life')">
+            <div class="hd">
+              <div class="ic">🛡️</div>
+              <div><div class="t">보험 · 라이프 상담</div><div class="s">보험 갱신 / 통신 / 상조 / 렌탈 멤버십 혜택 문의</div></div>
+              <div class="arr">›</div>
+            </div>
+          </div>
+
+          <div class="sec-k">채널톡 상담 (AI 분석 저장)</div>
+          <div class="card">
+            <div class="chatline"><div class="bub them">안녕하세요 김성준 회원님 😊 황은욱 매니저입니다. 무엇을 도와드릴까요?</div></div>
+            <div class="chatline me"><div class="bub me">엔진오일 교체 시기가 궁금해요</div></div>
+            <div class="chatline"><div class="bub them">현재 74,200km 기준 약 5,800km 남았습니다. 8월 중 출장정비 예약 잡아드릴까요?</div></div>
+            <div class="ai-note">🤖 이 대화는 AI로 분석·저장됩니다. 데이터가 쌓이면 AI 챗봇이 1차 응대를 자동화합니다.</div>
+            <button class="btn btn-gold" style="margin-top:13px" onclick="openSheet('chat')">채널톡 상담 시작</button>
+          </div>
+          <div style="height:6px"></div>
+        </div>
+
+      </div><!-- /body -->
+
+      <!-- floating channel talk -->
+      <button class="fab" onclick="openSheet('chat')">💬</button>
+
+      <!-- bottom tabbar -->
+      <div class="tabbar">
+        <button class="on" id="tab-home" onclick="goTab('home')"><span class="ti">🏠</span>홈</button>
+        <button id="tab-vehicle" onclick="goTab('vehicle')"><span class="ti">🚗</span>차량</button>
+        <button id="tab-member" onclick="goTab('member')"><span class="ti">👑</span>멤버십</button>
+        <button id="tab-life" onclick="goTab('life')"><span class="ti">✨</span>라이프</button>
+        <button id="tab-support" onclick="goTab('support')"><span class="ti">💬</span>상담</button>
+      </div>
+
+      <!-- ===== bottom sheet / modal ===== -->
+      <div class="sheet-bg" id="sheetBg" onclick="closeSheetBg(event)">
+        <div class="sheet" id="sheetBox"></div>
+      </div>
+
+    </div><!-- /screen -->
+  </div><!-- /phone -->
+
+  <!-- ===================== SPEC PANEL ===================== -->
+  <div class="spec">
+    <h2>핵심 설계 요약</h2>
+    <p class="lead">애니원 개발팀이 기능 단위로 바로 견적·설계할 수 있도록, 화면별 핵심 로직을 정리했습니다.</p>
+
+    <div class="spec-item">
+      <h4>① 어드민 자동 연동<em>최초 1회</em></h4>
+      <p>고객이 앱 설치·로그인 시 <b>리본랩스 어드민</b>과 연동되어 차량 정보(차종·연식·납입·반납일·등급)가 자동 셋팅됩니다.</p>
+    </div>
+
+    <div class="spec-item">
+      <h4>② 월 캐시백 + 주행거리 게이트</h4>
+      <p>매월 1일 캐시백 일괄 지급. 단, <b>누적주행거리 입력</b>이 선행되어야 쿠폰이 해제됩니다. 입력 데이터로 엔진오일·소모품 시점을 선제 관리합니다.</p>
+    </div>
+
+    <div class="spec-item">
+      <h4>③ 사고접수 실시간 알림</h4>
+      <p>버튼 1회 → 본사 즉시 알림(푸시/관제) → 담당자 콜백 + <b>보험접수 대행</b>. 접수 위치·시간 자동 기록.</p>
+    </div>
+
+    <div class="spec-item">
+      <h4>④ 정비 서비스 디스패치</h4>
+      <p>접수 시 <b>제휴 공업소</b> 또는 <b>본사 출장정비</b> 중 배정. 콜/채널톡으로 일정 확정.</p>
+    </div>
+
+    <div class="spec-item">
+      <h4>⑤ 상담 → AI 데이터 축적</h4>
+      <p>콜·채널톡 상담 전건 저장·AI 분석. 누적 데이터로 향후 <b>AI 챗봇 1차 응대 자동화</b>로 발전.</p>
+    </div>
+
+    <div class="spec-item">
+      <h4>⑥ 멤버십 등급 (기수제)</h4>
+      <p>FOUNDERS(1기)·SIGNATURE(2기)·PRESTIGE(3기). 월 캐시백 50/40/35만, 소개 리워드 100/70/50만.</p>
+    </div>
+
+    <div class="spec-item">
+      <h4>⑦ 소개 URL · 자동 정산</h4>
+      <p>회원코드가 박힌 <b>랜딩페이지 전용 URL 생성·송출</b>. 지인 차량 출고 확정 시 <b>24시간 내</b> 캐시백 자동 매칭·지급.</p>
+    </div>
+
+    <div class="spec-item">
+      <h4>⑧ 보험 = 캐시백 재원</h4>
+      <p>자동차보험 <b>리본랩스 가입 필수·갱신 관리</b>. 36개월 내 운전자보험(3~4만)·실손(5~15만) 가입 유도. 가입 수익이 캐시백 재원.</p>
+    </div>
+
+    <div class="spec-item">
+      <h4>⑨ 라이프 인프라 제휴</h4>
+      <p>통신·상조(TY라이프)·가전렌탈을 멤버십가로 노출. 문의 시 본사/제휴사 연결 후 가입 진행.</p>
+    </div>
+
+    <div class="spec-foot">
+      <b>차량 섹션은 큰 틀 2개</b> — ⓐ 관리(주행·소모품·정비·보험) / ⓑ 소개(URL·정산·현황) 로 구성됩니다.<br><br>
+      ※ 멤버십 영문 등급명/캐시백 금액/디자인 톤은 시안이며 자유롭게 확정 가능합니다.
+    </div>
+  </div>
+
+</div><!-- /stage -->
+
+<script>
+/* ===== tab navigation ===== */
+const views={home:'v-home',vehicle:'v-vehicle',member:'v-member',life:'v-life',support:'v-support'};
+function goTab(t){
+  Object.values(views).forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(views[t]).classList.add('active');
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+t).classList.add('on');
+  document.getElementById('appBody').scrollTop=0;
+}
+function vehTab(m){
+  const mg=document.getElementById('veh-manage'),rf=document.getElementById('veh-refer');
+  document.getElementById('st-manage').classList.toggle('on',m==='manage');
+  document.getElementById('st-refer').classList.toggle('on',m==='refer');
+  mg.style.display=m==='manage'?'block':'none';
+  rf.style.display=m==='refer'?'block':'none';
+}
+
+/* ===== referral url ===== */
+function genUrl(){
+  const box=document.getElementById('refUrlBox');
+  document.getElementById('refUrl').textContent='reborn-labs.com/r/SJ-1024F';
+  box.style.display='flex';
+}
+
+/* ===== bottom sheets ===== */
+const sheets={
+  mileage:`<div class="grip"></div><h3>📍 누적주행거리 입력</h3>
+    <p>차량 계기판에 표시된 누적주행거리(km)를 입력하시면 6월 캐시백 쿠폰이 즉시 해제됩니다.</p>
+    <div class="field"><label>누적주행거리 (km)</label><input id="mileVal" type="number" placeholder="예: 74200" inputmode="numeric"></div>
+    <button class="btn btn-gold" style="margin-top:18px" onclick="submitMileage()">입력 완료 · 캐시백 받기</button>`,
+
+  accident:`<div class="grip"></div><h3 style="color:var(--red)">🚨 사고 접수</h3>
+    <p>접수 즉시 본사에 실시간 알림이 전송되며, 담당 매니저가 바로 연락드려 보험접수를 도와드립니다.</p>
+    <div class="card" style="margin-top:14px;background:rgba(216,103,95,.08);border-color:rgba(216,103,95,.3)">
+      <div class="tiny muted">현재 위치·시간이 자동 기록됩니다</div>
+      <div style="font-weight:700;margin-top:6px;font-size:13px">서울 성동구 성수동 일대 · 2026.06.01 오후</div>
+    </div>
+    <button class="btn btn-gold" style="margin-top:16px" onclick="resultSheet('accident')">본사에 사고 접수하기</button>`,
+
+  repair:`<div class="grip"></div><h3>🔧 정비 서비스 접수</h3>
+    <p>원하시는 정비 방식을 선택하시면 담당자가 일정을 조율해 드립니다.</p>
+    <div class="opt"><button id="op-1" class="sel" onclick="pick(1)">🏭 제휴 공업소<br><span style="font-size:10px;color:var(--muted)">가까운 제휴처 안내</span></button>
+    <button id="op-2" onclick="pick(2)">🚐 본사 출장정비<br><span style="font-size:10px;color:var(--muted)">방문 스케줄 예약</span></button></div>
+    <button class="btn btn-gold" style="margin-top:18px" onclick="resultSheet('repair')">정비 접수 요청</button>`,
+
+  consult:`<div class="grip"></div><h3>🤝 상담 신청</h3>
+    <p>본사 전문 인력 또는 제휴사 담당자가 멤버십 혜택가로 안내드립니다. 편하신 연락 방식을 골라주세요.</p>
+    <div class="opt"><button id="op-1" class="sel" onclick="pick(1)">📞 전화 상담</button><button id="op-2" onclick="pick(2)">💬 채널톡 상담</button></div>
+    <button class="btn btn-gold" style="margin-top:18px" onclick="resultSheet('consult')">상담 신청하기</button>`,
+
+  call:`<div class="grip"></div><h3>📞 전담 매니저 연결</h3>
+    <p>황은욱 매니저에게 바로 연결합니다.</p>
+    <button class="btn btn-gold" style="margin-top:16px" onclick="resultSheet('call')">지금 통화 연결</button>`,
+
+  share:`<div class="grip"></div><h3>🔗 소개 링크 공유</h3>
+    <p>전용 링크를 지인에게 전달하세요. 지인이 차량을 출고하면 24시간 내 캐시백이 지급됩니다.</p>
+    <div class="opt" style="flex-wrap:wrap"><button onclick="resultSheet('share')">카카오톡</button><button onclick="resultSheet('share')">문자</button><button onclick="resultSheet('share')">링크 복사</button></div>`,
+
+  chat:`<div class="grip"></div><h3>💬 채널톡 상담</h3>
+    <p>전담 매니저와 1:1 상담을 시작합니다. 모든 대화는 AI로 분석·저장됩니다.</p>
+    <button class="btn btn-gold" style="margin-top:16px" onclick="resultSheet('chat')">상담 시작</button>`
+};
+let picked=1;
+function pick(n){picked=n;document.getElementById('op-1').classList.toggle('sel',n===1);document.getElementById('op-2').classList.toggle('sel',n===2);}
+
+function openSheet(k){
+  document.getElementById('sheetBox').innerHTML=sheets[k];
+  document.getElementById('sheetBg').classList.add('show');
+  picked=1;
+}
+function closeSheet(){document.getElementById('sheetBg').classList.remove('show');}
+function closeSheetBg(e){if(e.target.id==='sheetBg')closeSheet();}
+
+/* mileage submit -> unlock cashback */
+function submitMileage(){
+  const v=document.getElementById('mileVal').value||'74,200';
+  document.getElementById('homeCashAmt').textContent='+ 500,000 원';
+  const lb=document.getElementById('lockBar');
+  lb.classList.add('done');
+  lb.innerHTML='✅ '+Number(v.toString().replace(/,/g,'')).toLocaleString()+'km 입력 완료 — 캐시백 지급 완료';
+  resultSheet('mileage');
+}
+
+const results={
+  mileage:['🎉','캐시백 지급 완료','6월 캐시백 50만원 쿠폰이 지급되었습니다. 다음 달 1일에 다시 만나요!'],
+  accident:['🚨','사고 접수 완료','본사에 실시간 알림이 전송되었습니다. 담당 매니저가 곧 연락드려 보험접수를 도와드립니다.'],
+  repair:['🔧','정비 접수 완료','담당자가 일정 조율을 위해 곧 연락드립니다. 채널톡으로도 진행 상황을 안내해 드려요.'],
+  consult:['🤝','상담 신청 완료','본사 전문 상담사 연결이 접수되었습니다. 멤버십 혜택가로 빠르게 안내드리겠습니다.'],
+  call:['📞','연결 중','황은욱 매니저에게 연결하고 있습니다…'],
+  share:['🔗','공유 준비 완료','전용 소개 링크가 준비되었습니다. 출고 확정 시 24시간 내 캐시백이 지급됩니다.'],
+  chat:['💬','상담 시작','전담 매니저와 채널톡 상담방이 열렸습니다.']
+};
+function resultSheet(k){
+  const [ic,t,d]=results[k];
+  document.getElementById('sheetBox').innerHTML=
+    `<div class="grip"></div><div class="success-ic">${ic}</div>
+     <h3 style="text-align:center">${t}</h3>
+     <p style="text-align:center">${d}</p>
+     <button class="btn btn-gold" style="margin-top:20px" onclick="closeSheet()">확인</button>`;
+}
+</script>
+</body>
+</html>
